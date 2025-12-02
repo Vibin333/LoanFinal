@@ -1,0 +1,448 @@
+{
+  "info": {
+    "_postman_id": "loan-management-api-essential",
+    "name": "Loan Management API - Essential (Quick Start)",
+    "description": "Essential endpoints only - Most commonly used API calls. Perfect for quick testing!",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5196",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🚀 Quick Start (Do These First!)",
+      "item": [
+        {
+          "name": "1. Check API Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health"]
+            },
+            "description": "Check if API is running and database is connected"
+          }
+        },
+        {
+          "name": "2. Get API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api",
+              "host": ["{{baseUrl}}"],
+              "path": ["api"]
+            },
+            "description": "Get API information and available endpoints"
+          }
+        },
+        {
+          "name": "3. Login (Auto-saves Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"token\", jsonData.token || jsonData.accessToken);",
+                  "    console.log(\"Token saved: \" + pm.collectionVariables.get(\"token\"));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["login"]
+            },
+            "description": "Login and automatically save token for future requests"
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 Customer - Essential (5 endpoints)",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john@test.com\",\n  \"password\": \"Password123!\",\n  \"phoneNumber\": \"1234567890\",\n  \"address\": \"123 Main St\",\n  \"city\": \"New York\",\n  \"state\": \"NY\",\n  \"zipCode\": \"10001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/customer/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customer", "register"]
+            },
+            "description": "Register a new customer with email and password (No auth required). Creates both User account and Customer profile."
+          }
+        },
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/customer/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customer", "profile"]
+            },
+            "description": "Get logged-in customer's profile"
+          }
+        },
+        {
+          "name": "Create Loan Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"loanType\": \"Home\",\n  \"loanAmount\": 500000,\n  \"tenureMonths\": 240,\n  \"interestRate\": 6.5,\n  \"purpose\": \"To purchase a new home\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/customer/loan-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customer", "loan-requests"]
+            },
+            "description": "Create a new loan request"
+          }
+        },
+        {
+          "name": "Get My Loan Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/customer/loan-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customer", "loan-requests"]
+            },
+            "description": "Get all loan requests for logged-in customer"
+          }
+        },
+        {
+          "name": "Submit Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"feedbackText\": \"Great service!\",\n  \"rating\": 5,\n  \"questionId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/customer/feedback",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customer", "feedback"]
+            },
+            "description": "Submit customer feedback"
+          }
+        }
+      ]
+    },
+    {
+      "name": "👨‍💼 Admin - Essential (6 endpoints)",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/customers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "customers"]
+            },
+            "description": "Get all customers (Admin only)"
+          }
+        },
+        {
+          "name": "Approve Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/customers/1/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "customers", "1", "approve"]
+            },
+            "description": "Approve a customer (replace 1 with customer ID)"
+          }
+        },
+        {
+          "name": "Get All Loan Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/loan-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "loan-requests"]
+            },
+            "description": "Get all loan requests (Admin only)"
+          }
+        },
+        {
+          "name": "Assign Officer to Loan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/loan-requests/1/assign-officer/1",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "api",
+                "admin",
+                "loan-requests",
+                "1",
+                "assign-officer",
+                "1"
+              ]
+            },
+            "description": "Assign officer to loan request (replace IDs: loanRequestId/officerId)"
+          }
+        },
+        {
+          "name": "Get All Officers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/officers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "officers"]
+            },
+            "description": "Get all loan officers (Admin only)"
+          }
+        },
+        {
+          "name": "Get Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "stats"]
+            },
+            "description": "Get system statistics (Admin only)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "👔 Loan Officer - Essential (4 endpoints)",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/officer/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "officer", "profile"]
+            },
+            "description": "Get logged-in officer's profile"
+          }
+        },
+        {
+          "name": "Get Assigned Loan Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/officer/loan-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "officer", "loan-requests"]
+            },
+            "description": "Get loan requests assigned to logged-in officer"
+          }
+        },
+        {
+          "name": "Update Background Verification",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"verificationType\": \"Credit Check\",\n  \"details\": \"Credit score verification completed\",\n  \"status\": \"Completed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/officer/verifications/background/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "officer", "verifications", "background", "1"]
+            },
+            "description": "Update background verification status (replace 1 with verification ID)"
+          }
+        },
+        {
+          "name": "Update Loan Verification",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"verificationDetails\": \"Document verification completed\",\n  \"status\": \"Verified\",\n  \"remarks\": \"All documents verified successfully\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/officer/verifications/loan/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "officer", "verifications", "loan", "1"]
+            },
+            "description": "Update loan verification status (replace 1 with verification ID)"
+          }
+        }
+      ]
+    }
+  ]
+}
